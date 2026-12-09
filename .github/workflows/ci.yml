@@ -23,7 +23,9 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Jest (unit, integrasi, API, regresi keamanan)
-        run: npx jest --ci --json --outputFile=hasil/jest.json
+        run: |
+          mkdir -p hasil
+          npx jest --ci --json --outputFile=hasil/jest.json
       - name: Simpan laporan Jest
         if: always()
         uses: actions/upload-artifact@v6
