@@ -22,7 +22,10 @@ function createKrsService(repo) {
     if (!mk) throw new ApiError(404, 'Mata kuliah tidak ditemukan');
     const kodes = repo.ambilKrs(nim);
     if (kodes.includes(kodeMk)) throw new ApiError(409, 'Mata kuliah sudah diambil');
-    if (totalSks(kodes) + mk.sks > MAKS_SKS) throw new ApiError(422, 'Total SKS melebihi 24');
+    // sebelum:
+    // if (totalSks(kodes) + mk.sks > MAKS_SKS) throw new ApiError(422, 'Total SKS melebihi 24');
+    // sesudah
+    if (totalSks(kodes) + mk.sks >= MAKS_SKS) throw new ApiError(422, 'Total SKS melebihi 24');
     repo.simpanKrs(nim, [...kodes, kodeMk]);
     return daftarKrs(nim);
   }
