@@ -100,3 +100,6 @@ Recovery:
 Debugging:
 
     npm run latihan:debug     # 2 dari 5 test gagal; temukan bug di latihan-debug/hitungIpk.js
+
+
+[![CI](https://github.com/whoskavic/ci-krs-231011401029/actions/workflows/ci.yml/badge.svg)](https://github.com/whoskavic/ci-krs-231011401029/actions/workflows/ci.yml)
