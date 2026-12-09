@@ -117,9 +117,9 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('Status 201', () => pm.response.to.have.status(201));",
-                  "const data = pm.response.json();",
-                  "pm.test('Total SKS menjadi 24', () => pm.expect(data.totalSks).to.equal(24));",
-                  "pm.test('TI702 tercatat di KRS', () => pm.expect(data.mataKuliah).to.include('TI702'));"
+                  "const body = pm.response.json();",
+                  "pm.test('Total SKS menjadi 24', () => pm.expect(body.totalSks).to.equal(24));",
+                  "pm.test('TI702 tercatat di KRS', () => pm.expect(body.mataKuliah).to.include('TI702'));"
                 ]
               }
             }
